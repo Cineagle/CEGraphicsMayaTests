@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="source">
+      <UniqueIdentifier>{b11253ba-a94c-4f70-a3a6-9d9793c60644}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="source\core">
+      <UniqueIdentifier>{02d82c80-193d-41f2-ad8f-a3c6f9a4203c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="source\core\misc">
+      <UniqueIdentifier>{d79dba58-c61d-4be6-bf10-6d1cdb9e56c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="source\core\registration">
+      <UniqueIdentifier>{abbe4989-5101-4419-9443-c808e34412c8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="source\splines">
+      <UniqueIdentifier>{ef960695-cb14-4da5-90c3-03110996efdd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="source\splines\CatmullRom">
+      <UniqueIdentifier>{e0947584-a2c9-4a07-8ff8-741382a5516c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="source\core\misc\Cgrt.StatusCheck.h">
+      <Filter>source\core\misc</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="source\core\misc\Cgrt.Utils.ixx">
+      <Filter>source\core\misc</Filter>
+    </ClCompile>
+    <ClCompile Include="source\core\registration\Cgrt.DrawOverrideRegistration.ixx">
+      <Filter>source\core\registration</Filter>
+    </ClCompile>
+    <ClCompile Include="source\core\registration\Cgrt.NodeRegistration.ixx">
+      <Filter>source\core\registration</Filter>
+    </ClCompile>
+    <ClCompile Include="source\core\registration\Cgrt.Registration.ixx">
+      <Filter>source\core\registration</Filter>
+    </ClCompile>
+    <ClCompile Include="source\splines\CatmullRom\Cgrt.CatmullRom.ixx">
+      <Filter>source\splines\CatmullRom</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
