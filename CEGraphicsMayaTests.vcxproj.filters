@@ -41,5 +41,9 @@
     <ClCompile Include="source\splines\CatmullRom\Cgrt.CatmullRom.ixx">
       <Filter>source\splines\CatmullRom</Filter>
     </ClCompile>
+    <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="manifest.manifest" />
   </ItemGroup>
 </Project>

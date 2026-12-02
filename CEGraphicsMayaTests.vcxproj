@@ -162,11 +162,20 @@
     <ClInclude Include="source\core\misc\Cgrt.StatusCheck.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="source\core\misc\Cgrt.Utils.ixx" />
     <ClCompile Include="source\core\registration\Cgrt.DrawOverrideRegistration.ixx" />
     <ClCompile Include="source\core\registration\Cgrt.NodeRegistration.ixx" />
     <ClCompile Include="source\core\registration\Cgrt.Registration.ixx" />
     <ClCompile Include="source\splines\CatmullRom\Cgrt.CatmullRom.ixx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CEGraphics\CEGraphics.vcxproj">
+      <Project>{fe64f80c-1b90-4f02-a52d-4f76888515d6}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="manifest.manifest" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

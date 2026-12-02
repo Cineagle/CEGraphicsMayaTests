@@ -40,7 +40,7 @@ export module Cgrt.CatmullRom;
 export import Cgrt.DrawOverrideRegistration;
 export import Cgrt.NodeRegistration;
 import Cgrt.Utils;
-import Cgrt.CatmullRomSpline;
+import Cgr.CatmullRomSpline;
 import std;
 
 
@@ -448,10 +448,10 @@ export namespace Cgrt
 		inline static MObject adaptiveeBasisesWorldUpOrientation_In_;
 
 		MFnNurbsCurve curveFn_;
-		CatmullRomSpline spline_;
+		Cgr::CatmullRomSpline spline_;
 
 		MFnNurbsCurve worldUpCurveFn_;
-		CatmullRomSpline worldUpSpline_;
+		Cgr::CatmullRomSpline worldUpSpline_;
 		
 		double closestPointParam_{};
 
@@ -2932,7 +2932,7 @@ namespace Cgrt
 			MPointArray cvs;
 			checkrst(curveFn_.getCVs(cvs, MSpace::kWorld));
 
-			std::vector<Point3D> points;
+			std::vector<Cgr::Point3D> points;
 
 			for (const auto& cv : cvs) {
 				points.emplace_back(cv.x, cv.y, cv.z);
@@ -2942,9 +2942,9 @@ namespace Cgrt
 
 			const auto splineSt = boundary.has_value() ?
 				spline_.setPoints(points, *boundary) :
-				spline_.setPoints(points, CatmullRomSpline::Boundary::Opened);
+				spline_.setPoints(points, Cgr::CatmullRomSpline::Boundary::Opened);
 
-			if (splineSt != CatmullRomSpline::Status::Success) {
+			if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 				return MStatus::kFailure;
 			}
 
@@ -2962,7 +2962,7 @@ namespace Cgrt
 			MPointArray cvs;
 			checkrst(worldUpCurveFn_.getCVs(cvs, MSpace::kWorld));
 
-			std::vector<Point3D> points;
+			std::vector<Cgr::Point3D> points;
 
 			for (const auto& cv : cvs) {
 				points.emplace_back(cv.x, cv.y, cv.z);
@@ -2972,9 +2972,9 @@ namespace Cgrt
 
 			const auto splineSt = boundary.has_value() ?
 				worldUpSpline_.setPoints(points, *boundary) :
-				worldUpSpline_.setPoints(points, CatmullRomSpline::Boundary::Opened);
+				worldUpSpline_.setPoints(points, Cgr::CatmullRomSpline::Boundary::Opened);
 
-			if (splineSt != CatmullRomSpline::Status::Success) {
+			if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 				return MStatus::kFailure;
 			}
 		}
@@ -2994,9 +2994,9 @@ namespace Cgrt
 		checkrst(st);
 		const auto& point = input.asDouble3();
 
-		const auto splineSt = spline_.pushPointFront(Point3D{ point[0], point[1], point[2] });
+		const auto splineSt = spline_.pushPointFront(Cgr::Point3D{ point[0], point[1], point[2] });
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3015,9 +3015,9 @@ namespace Cgrt
 		checkrst(st);
 		const auto& point = input.asDouble3();
 
-		const auto splineSt = spline_.pushPointBack(Point3D{ point[0], point[1], point[2] });
+		const auto splineSt = spline_.pushPointBack(Cgr::Point3D{ point[0], point[1], point[2] });
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3062,10 +3062,10 @@ namespace Cgrt
 		checkrst(st);
 		const auto& rawPoint = targetInput.asDouble3();
 
-		const Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
+		const Cgr::Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
 
-		std::expected<std::size_t, CatmullRomSpline::Status> pointIndex{
-			std::unexpected{ CatmullRomSpline::Status::InvalidArg }
+		std::expected<std::size_t, Cgr::CatmullRomSpline::Status> pointIndex{
+			std::unexpected{ Cgr::CatmullRomSpline::Status::InvalidArg }
 		};
 
 		switch (mode) {
@@ -3105,7 +3105,7 @@ namespace Cgrt
 
 		const auto splineSt = spline_.insertPointBeforePointIndex(*pointIndex, targetPoint);
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3150,10 +3150,10 @@ namespace Cgrt
 		checkrst(st);
 		const auto& rawPoint = targetInput.asDouble3();
 
-		const Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
+		const Cgr::Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
 
-		std::expected<std::size_t, CatmullRomSpline::Status> pointIndex{
-			std::unexpected{ CatmullRomSpline::Status::InvalidArg }
+		std::expected<std::size_t, Cgr::CatmullRomSpline::Status> pointIndex{
+			std::unexpected{ Cgr::CatmullRomSpline::Status::InvalidArg }
 		};
 
 		switch (mode) {
@@ -3193,7 +3193,7 @@ namespace Cgrt
 
 		const auto splineSt = spline_.insertPointAfterPointIndex(*pointIndex, targetPoint);
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3234,13 +3234,13 @@ namespace Cgrt
 		checkrst(st);
 		const auto& rawPoint = targetInput.asDouble3();
 
-		const Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
+		const Cgr::Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
 
 		const auto splineSt = (mode == InsertMode::ProjectOnCurve)
 			? spline_.insertPointAtParameter(tParam, std::nullopt)
 			: spline_.insertPointAtParameter(tParam, targetPoint);
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3281,13 +3281,13 @@ namespace Cgrt
 		checkrst(st);
 		const auto& rawPoint = targetInput.asDouble3();
 
-		const Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
+		const Cgr::Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
 
 		const auto splineSt = (mode == InsertMode::ProjectOnCurve)
 			? spline_.insertPointAtLength(length, std::nullopt)
 			: spline_.insertPointAtLength(length, targetPoint);
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3328,13 +3328,13 @@ namespace Cgrt
 		checkrst(st);
 		const auto& rawPoint = targetInput.asDouble3();
 
-		const Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
+		const Cgr::Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
 
 		const auto splineSt = (mode == InsertMode::ProjectOnCurve)
 			? spline_.insertPointAtLengthRatio(ratio, std::nullopt)
 			: spline_.insertPointAtLengthRatio(ratio, targetPoint);
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3371,13 +3371,13 @@ namespace Cgrt
 		checkrst(st);
 		const auto& rawPoint = targetInput.asDouble3();
 
-		const Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
+		const Cgr::Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
 
 		const auto splineSt = (mode == InsertMode::ProjectOnCurve)
 			? spline_.insertPointAtClosestPoint(targetPoint, std::nullopt)
 			: spline_.insertPointAtClosestPoint(targetPoint, targetPoint);
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3418,13 +3418,13 @@ namespace Cgrt
 		checkrst(st);
 		const auto& rawPoint = targetInput.asDouble3();
 
-		const Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
+		const Cgr::Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
 
 		const auto splineSt = (mode == InsertMode::ProjectOnCurve)
 			? spline_.insertPointAtSegmentIndex(segmentIndex, std::nullopt)
 			: spline_.insertPointAtSegmentIndex(segmentIndex, targetPoint);
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3467,10 +3467,10 @@ namespace Cgrt
 		checkrst(st);
 		const auto& rawPoint = targetInput.asDouble3();
 
-		const Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
+		const Cgr::Point3D targetPoint{ rawPoint[0], rawPoint[1], rawPoint[2] };
 
-		std::expected<std::size_t, CatmullRomSpline::Status> pointIndex{
-			std::unexpected{ CatmullRomSpline::Status::InvalidArg }
+		std::expected<std::size_t, Cgr::CatmullRomSpline::Status> pointIndex{
+			std::unexpected{ Cgr::CatmullRomSpline::Status::InvalidArg }
 		};
 
 		switch (mode) {
@@ -3506,7 +3506,7 @@ namespace Cgrt
 		
 		const auto splineSt = spline_.replacePoint(*pointIndex, targetPoint);
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3527,7 +3527,7 @@ namespace Cgrt
 
 		const auto splineSt = spline_.removePoint(pointIndex);
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3543,7 +3543,7 @@ namespace Cgrt
 
 		const auto splineSt = spline_.reverse();
 
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3562,10 +3562,10 @@ namespace Cgrt
 		checkrst(st);
 
 		switch (*boundary) {
-		case CatmullRomSpline::Boundary::Opened:
+		case Cgr::CatmullRomSpline::Boundary::Opened:
 			output.set(MString{ "boundary: Opened" });
 			break;
-		case CatmullRomSpline::Boundary::Closed:
+		case Cgr::CatmullRomSpline::Boundary::Closed:
 			output.set(MString{ "boundary: Closed" });
 			break;
 		default:
@@ -3586,20 +3586,20 @@ namespace Cgrt
 		const auto input = data.inputValue(setBoundary_In_, &st);
 		checkrst(st);
 
-		const auto mode = static_cast<CatmullRomSpline::Boundary>(input.asShort());
-		if (mode != CatmullRomSpline::Boundary::Opened && 
-			mode != CatmullRomSpline::Boundary::Closed) 
+		const auto mode = static_cast<Cgr::CatmullRomSpline::Boundary>(input.asShort());
+		if (mode != Cgr::CatmullRomSpline::Boundary::Opened &&
+			mode != Cgr::CatmullRomSpline::Boundary::Closed)
 		{
 			return MStatus::kInvalidParameter;
 		}
 
 		auto splineSt = spline_.setBoundary(mode);
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
 		splineSt = worldUpSpline_.setBoundary(mode);
-		if (splineSt != CatmullRomSpline::Status::Success) {
+		if (splineSt != Cgr::CatmullRomSpline::Status::Success) {
 			return MStatus::kFailure;
 		}
 
@@ -3991,7 +3991,7 @@ namespace Cgrt
 		const auto& point = input.asDouble3();
 
 		const auto pointIndex = spline_.pointIndexByClosestPoint(
-			Point3D{ point[0], point[1], point[2] });
+			Cgr::Point3D{ point[0], point[1], point[2] });
 
 		if (!pointIndex) {
 			return MStatus::kFailure;
@@ -4022,10 +4022,10 @@ namespace Cgrt
 		checkrst(st);
 		const auto useCameraPos = cameraPosInput.asBool();
 
-		std::optional<CameraLodSettings> lodSettings;
+		std::optional<Cgr::CameraLodSettings> lodSettings;
 
 		if (useCameraPos) {
-			CameraLodSettings lod;
+			Cgr::CameraLodSettings lod;
 
 			const auto refDistanceInput = data.inputValue(adaptiveSampleReferenceDistance_In_, &st);
 			checkrst(st);
@@ -4043,7 +4043,7 @@ namespace Cgrt
 			checkrst(st);
 			const auto& point = targetInput.asDouble3();
 
-			lod.cameraPos = Point3D{ point[0], point[1], point[2] };
+			lod.cameraPos = Cgr::Point3D{ point[0], point[1], point[2] };
 
 			lodSettings = lod;
 		}
@@ -4184,7 +4184,7 @@ namespace Cgrt
 		checkrst(st);
 		const auto& point = input.asDouble3();
 
-		const auto closest = spline_.closestPoint(Point3D{ point[0], point[1], point[2] });
+		const auto closest = spline_.closestPoint(Cgr::Point3D{ point[0], point[1], point[2] });
 		if (!closest) {
 			return MStatus::kFailure;
 		}
@@ -4303,7 +4303,7 @@ namespace Cgrt
 		const auto& point = input.asDouble3();
 
 		const auto segmentIndex = 
-			spline_.segmentIndexByClosestPoint(Point3D{ point[0], point[1], point[2] });
+			spline_.segmentIndexByClosestPoint(Cgr::Point3D{ point[0], point[1], point[2] });
 
 		if (!segmentIndex) {
 			return MStatus::kFailure;
@@ -4409,7 +4409,7 @@ namespace Cgrt
 		const auto& point = input.asDouble3();
 
 		const auto tParam = 
-			spline_.parameterByClosestPoint(Point3D{ point[0], point[1], point[2] });
+			spline_.parameterByClosestPoint(Cgr::Point3D{ point[0], point[1], point[2] });
 
 		if (!tParam) {
 			return MStatus::kFailure;
@@ -4563,7 +4563,7 @@ namespace Cgrt
 		const auto& point = input.asDouble3();
 
 		const auto length = 
-			spline_.lengthByClosestPoint(Point3D{ point[0], point[1], point[2] });
+			spline_.lengthByClosestPoint(Cgr::Point3D{ point[0], point[1], point[2] });
 
 		if (!length) {
 			return MStatus::kFailure;
@@ -4687,7 +4687,7 @@ namespace Cgrt
 		const auto normalized = normalizedInput.asBool();
 
 		const auto tangent = spline_.tangentByClosestPoint(
-			Point3D{ point[0], point[1], point[2] }, normalized);
+			Cgr::Point3D{ point[0], point[1], point[2] }, normalized);
 
 		if (!tangent) {
 			return MStatus::kFailure;
@@ -4804,7 +4804,7 @@ namespace Cgrt
 		const auto normalized = normalizedInput.asBool();
 
 		const auto normal = spline_.normalByClosestPoint(
-			Point3D{ point[0], point[1], point[2] }, normalized);
+			Cgr::Point3D{ point[0], point[1], point[2] }, normalized);
 
 		if (!normal) {
 			return MStatus::kFailure;
@@ -4929,7 +4929,7 @@ namespace Cgrt
 		const auto& point = targetInput.asDouble3();
 
 		const auto curvature = 
-			spline_.curvatureByClosestPoint(Point3D{ point[0], point[1], point[2] });
+			spline_.curvatureByClosestPoint(Cgr::Point3D{ point[0], point[1], point[2] });
 
 		if (!curvature) {
 			return MStatus::kFailure;
@@ -5089,7 +5089,7 @@ namespace Cgrt
 		const auto& point = targetInput.asDouble3();
 
 		const auto basis = 
-			spline_.basisByClosestPoint(Point3D{ point[0], point[1], point[2] });
+			spline_.basisByClosestPoint(Cgr::Point3D{ point[0], point[1], point[2] });
 
 		if (!basis) {
 			return MStatus::kFailure;
@@ -5132,10 +5132,10 @@ namespace Cgrt
 		checkrst(st);
 		const auto useCameraPos = cameraPosInput.asBool();
 
-		std::optional<CameraLodSettings> lodSettings;
+		std::optional<Cgr::CameraLodSettings> lodSettings;
 
 		if (useCameraPos) {
-			CameraLodSettings lod;
+			Cgr::CameraLodSettings lod;
 
 			const auto refDistanceInput = data.inputValue(adaptiveSampleReferenceDistance_In_, &st);
 			checkrst(st);
@@ -5153,7 +5153,7 @@ namespace Cgrt
 			checkrst(st);
 			const auto& point = targetInput.asDouble3();
 
-			lod.cameraPos = Point3D{ point[0], point[1], point[2] };
+			lod.cameraPos = Cgr::Point3D{ point[0], point[1], point[2] };
 
 			lodSettings = lod;
 		}
@@ -5170,10 +5170,10 @@ namespace Cgrt
 
 		const auto worldUpOrientationInput = data.inputValue(adaptiveeBasisesWorldUpOrientation_In_, &st);
 		checkrst(st);
-		const auto worldUpOrientation = static_cast<BasisesWorldUpOrientation>(worldUpOrientationInput.asShort());
+		const auto worldUpOrientation = static_cast<Cgr::BasisesWorldUpOrientation>(worldUpOrientationInput.asShort());
 
-		if (worldUpOrientation != BasisesWorldUpOrientation::tParam &&
-			worldUpOrientation != BasisesWorldUpOrientation::ClosestPoint)
+		if (worldUpOrientation != Cgr::BasisesWorldUpOrientation::tParam &&
+			worldUpOrientation != Cgr::BasisesWorldUpOrientation::ClosestPoint)
 		{
 			return MStatus::kInvalidParameter;
 		}
@@ -5182,8 +5182,8 @@ namespace Cgrt
 		checkrst(st);
 		const auto useWorldUpSpline = useWorldUpSplineInput.asBool();
 
-		if (worldUpOrientation != BasisesWorldUpOrientation::tParam &&
-			worldUpOrientation != BasisesWorldUpOrientation::ClosestPoint)
+		if (worldUpOrientation != Cgr::BasisesWorldUpOrientation::tParam &&
+			worldUpOrientation != Cgr::BasisesWorldUpOrientation::ClosestPoint)
 		{
 			return MStatus::kInvalidParameter;
 		}
